@@ -38,7 +38,7 @@ const CustomTooltip = ({ active, payload, label }) => {
 export default function Trends() {
   const { dateRange } = useData();
   const [countries, setCountries] = useState([]);
-  const [selected, setSelected]   = useState(['United States','Brazil','India','United Kingdom','Germany']);
+  const [selected, setSelected]   = useState(['United States','Brazil','India','United Kingdom','Germany','France','Russia','Italy']);
   const [data, setData]           = useState([]);
   const [singleCountry, setSingle]= useState('United States');
   const [singleData, setSingleData] = useState([]);
@@ -81,7 +81,7 @@ export default function Trends() {
         controls={
           <select className="select-input" value={singleCountry}
             onChange={e => { setSingle(e.target.value); }}>
-            {countries.slice(0, 15).map(c => <option key={c}>{c}</option>)}
+            {countries.map(c => <option key={c}>{c}</option>)}
           </select>
         }
         style={{ marginBottom: 20 }}
@@ -107,7 +107,7 @@ export default function Trends() {
         badge="up to 8 countries"
         controls={
           <div className="d-flex flex-wrap gap-8" style={{ maxWidth: 520 }}>
-            {countries.slice(0, 15).map((c, i) => (
+            {countries.map((c, i) => (
               <button key={c} onClick={() => toggle(c)} style={{
                 padding: '3px 10px', borderRadius: 99, border: '1px solid',
                 borderColor: selected.includes(c) ? COLORS[selected.indexOf(c) % COLORS.length] : 'var(--border)',

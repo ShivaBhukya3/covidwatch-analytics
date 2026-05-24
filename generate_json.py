@@ -85,10 +85,9 @@ for country in df['country'].unique():
                    'vaccinationRate': round(float(r['vaccination_rate']) * 100, 2)})
 save(ts, 'country_timeseries.json')
 
-# ── Daily MA-7 for top 15 countries (trends page) ─────────────────
-top15 = cs.nlargest(15, 'total_cases')['country'].tolist()
+# ── Daily MA-7 for all 30 countries (trends page) ─────────────────
 daily = []
-for c in top15:
+for c in df['country'].unique():
     cdf = df[df['country'] == c][['date','daily_cases','daily_deaths','vaccination_rate']].copy()
     cdf['ma7'] = cdf['daily_cases'].rolling(7, min_periods=1).mean()
     for _, r in cdf.iterrows():

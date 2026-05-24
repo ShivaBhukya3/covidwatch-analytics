@@ -92,7 +92,7 @@ export default function Vaccination() {
         title="Vaccination Rollout vs Case Load"
         controls={
           <select className="select-input" value={country} onChange={e => setCountry(e.target.value)}>
-            {countries.slice(0, 15).map(c => <option key={c}>{c}</option>)}
+            {countries.map(c => <option key={c}>{c}</option>)}
           </select>
         }
         style={{ marginBottom: 20 }}

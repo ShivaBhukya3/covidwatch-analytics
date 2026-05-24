@@ -48,7 +48,7 @@ export default function Demographics() {
 
   useEffect(() => {
     Promise.all([fetchCountries(), fetchCountrySummary()])
-      .then(([c, s]) => { setCountries(c); setSummary(s); });
+      .then(([c, s]) => { setCountries(c.sort()); setSummary(s); });
   }, []);
 
   useEffect(() => { fetchDemographics(countryA).then(d => setAgeDataA(Array.isArray(d) ? d : [d])); }, [countryA]);
