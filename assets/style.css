@@ -1,0 +1,1105 @@
+/* ===================================================================
+   COVIDWATCH ANALYTICS — WORLD-CLASS DESIGN SYSTEM
+   Deep-space dark theme · Glassmorphism · Neon accents · Animations
+   =================================================================== */
+
+/* ── 1. Google Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ── 2. Design Tokens ────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg-void:      #020810;
+  --bg-deep:      #040d1c;
+  --bg-surface:   #071428;
+  --bg-card:      rgba(10, 22, 48, 0.75);
+  --bg-card-hover:rgba(12, 28, 60, 0.90);
+  --bg-input:     rgba(7, 20, 40, 0.9);
+
+  /* Accent palette */
+  --cyan:         #00e5ff;
+  --cyan-dim:     rgba(0, 229, 255, 0.18);
+  --cyan-glow:    0 0 24px rgba(0, 229, 255, 0.40), 0 0 60px rgba(0, 229, 255, 0.15);
+  --purple:       #7c3aed;
+  --purple-bright:#a855f7;
+  --purple-glow:  0 0 24px rgba(124, 58, 237, 0.45), 0 0 60px rgba(124, 58, 237, 0.15);
+  --pink:         #ec4899;
+  --pink-glow:    0 0 24px rgba(236, 72, 153, 0.40);
+  --green:        #00ff9d;
+  --green-dim:    rgba(0, 255, 157, 0.15);
+  --red:          #ff3860;
+  --red-dim:      rgba(255, 56, 96, 0.15);
+  --amber:        #fbbf24;
+  --amber-dim:    rgba(251, 191, 36, 0.15);
+  --blue:         #3b82f6;
+
+  /* Text */
+  --text-primary:   #f0f6ff;
+  --text-secondary: #7b9fc4;
+  --text-muted:     #3d5a7a;
+
+  /* Borders */
+  --border:         rgba(0, 229, 255, 0.10);
+  --border-bright:  rgba(0, 229, 255, 0.28);
+  --border-card:    rgba(255, 255, 255, 0.05);
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm:  0 2px 8px  rgba(0,0,0,0.50);
+  --shadow-md:  0 8px 32px rgba(0,0,0,0.60);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.70);
+
+  /* Transitions */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ── 3. Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar               { width: 6px; height: 6px; }
+::-webkit-scrollbar-track         { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb         { background: rgba(0,229,255,0.25); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover   { background: rgba(0,229,255,0.50); }
+
+/* ── 4. Animated Star Background ────────────────────────────────── */
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.4); }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,229,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80%  80%, rgba(124,58,237,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10%  90%, rgba(236,72,153,0.04) 0%, transparent 70%),
+    var(--bg-void);
+  animation: bgPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0%   { opacity: 1; }
+  100% { opacity: 0.82; }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at  8%  15%, rgba(255,255,255,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 21%  72%, rgba(255,255,255,0.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35%  38%, rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48%   8%, rgba(255,255,255,0.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 62%  55%, rgba(255,255,255,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75%  22%, rgba(255,255,255,0.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88%  80%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(2px 2px at 14%  47%, rgba(0,229,255,0.50)  0%, transparent 100%),
+    radial-gradient(2px 2px at 56%  90%, rgba(0,229,255,0.40)  0%, transparent 100%),
+    radial-gradient(2px 2px at 93%  35%, rgba(124,58,237,0.50) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ── 5. App Shell ────────────────────────────────────────────────── */
+#app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── 6. Header ───────────────────────────────────────────────────── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(4, 13, 28, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--cyan-glow);
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%,100% { box-shadow: var(--cyan-glow); }
+  50%     { box-shadow: var(--purple-glow); }
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--cyan), var(--purple-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.logo-sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: -2px;
+}
+
+.header-badge {
+  background: var(--green-dim);
+  border: 1px solid rgba(0,255,157,0.3);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,157,0.5); }
+  70%     { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,255,157,0); }
+}
+
+/* ── 7. Tab Navigation ───────────────────────────────────────────── */
+.tab-nav-wrapper {
+  background: rgba(4, 13, 28, 0.60);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  backdrop-filter: blur(12px);
+}
+
+/* Override Dash tab styles */
+.custom-tabs .tab {
+  font-family: var(--font-body) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 14px 20px !important;
+  cursor: pointer !important;
+  transition: all 0.25s var(--ease-out) !important;
+  letter-spacing: 0.02em !important;
+}
+
+.custom-tabs .tab:hover {
+  color: var(--text-primary) !important;
+  border-bottom-color: rgba(0,229,255,0.35) !important;
+}
+
+.custom-tabs .tab--selected {
+  color: var(--cyan) !important;
+  border-bottom-color: var(--cyan) !important;
+  background: transparent !important;
+  text-shadow: 0 0 20px rgba(0,229,255,0.5) !important;
+}
+
+.custom-tabs .tab-container {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* ── 8. Main Layout ──────────────────────────────────────────────── */
+.main-layout {
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
+
+.sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  background: rgba(5, 15, 32, 0.70);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(16px);
+}
+
+.sidebar-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.content-area {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-x: hidden;
+}
+
+/* ── 9. Glassmorphism Cards ──────────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(0,229,255,0.06);
+  border-color: var(--border);
+}
+
+.glass-card:hover::before { opacity: 1; }
+
+/* ── 10. KPI Metric Cards ────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  transition: opacity 0.3s;
+}
+
+.kpi-card.cyan-accent::after   { background: linear-gradient(90deg, var(--cyan), transparent); }
+.kpi-card.red-accent::after    { background: linear-gradient(90deg, var(--red), transparent); }
+.kpi-card.green-accent::after  { background: linear-gradient(90deg, var(--green), transparent); }
+.kpi-card.amber-accent::after  { background: linear-gradient(90deg, var(--amber), transparent); }
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.kpi-icon.cyan   { background: var(--cyan-dim); box-shadow: 0 0 16px rgba(0,229,255,0.25); }
+.kpi-icon.red    { background: var(--red-dim);  box-shadow: 0 0 16px rgba(255,56,96,0.25);  }
+.kpi-icon.green  { background: var(--green-dim);box-shadow: 0 0 16px rgba(0,255,157,0.25); }
+.kpi-icon.amber  { background: var(--amber-dim);box-shadow: 0 0 16px rgba(251,191,36,0.25); }
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.kpi-value.cyan  { color: var(--cyan); }
+.kpi-value.red   { color: var(--red);  }
+.kpi-value.green { color: var(--green);}
+.kpi-value.amber { color: var(--amber);}
+
+.kpi-delta {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-delta.up   { color: #ff6b6b; }
+.kpi-delta.down { color: var(--green); }
+
+.kpi-sparkline {
+  position: absolute;
+  bottom: 20px;
+  right: 16px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ── 11. Section Headers ─────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--cyan), var(--purple));
+  border-radius: 99px;
+}
+
+.section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border: 1px solid rgba(0,229,255,0.22);
+  letter-spacing: 0.05em;
+}
+
+/* ── 12. Chart Containers ────────────────────────────────────────── */
+.chart-card {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.chart-card .js-plotly-plot .plotly .svg-container { border-radius: var(--r-md); }
+
+/* ── 13. Two / Three Column Grid ─────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+
+/* ── 14. Controls (Dropdowns / Sliders) ──────────────────────────── */
+.control-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* Dash dropdown */
+.Select-control {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--text-primary) !important;
+  min-height: 38px !important;
+  transition: border-color 0.2s !important;
+}
+
+.Select-control:hover,
+.is-focused .Select-control { border-color: var(--border-bright) !important; }
+
+.Select-value-label,
+.Select-placeholder { color: var(--text-secondary) !important; font-size: 0.875rem !important; }
+
+.Select-menu-outer {
+  background: rgba(7, 20, 44, 0.97) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  z-index: 9999 !important;
+}
+
+.Select-option {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
+  padding: 9px 12px !important;
+  transition: all 0.15s !important;
+}
+
+.Select-option:hover,
+.Select-option.is-focused {
+  background: var(--cyan-dim) !important;
+  color: var(--cyan) !important;
+}
+
+.Select-option.is-selected {
+  background: rgba(0,229,255,0.15) !important;
+  color: var(--cyan) !important;
+}
+
+/* Range slider */
+.rc-slider-rail   { background: rgba(255,255,255,0.08) !important; }
+.rc-slider-track  { background: linear-gradient(90deg, var(--cyan), var(--purple)) !important; }
+.rc-slider-handle {
+  background: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+  box-shadow: 0 0 8px rgba(0,229,255,0.5) !important;
+}
+
+/* DatePickerRange */
+.DateInput_input {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.875rem !important;
+}
+
+/* Checklist */
+.dash-checklist label {
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  padding: 4px 0 !important;
+}
+
+.dash-checklist input[type="checkbox"] {
+  accent-color: var(--cyan) !important;
+}
+
+/* ── 15. Buttons ─────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan), #0099bb);
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--bg-void);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,229,255,0.4);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+/* ── 16. Radio / Toggle Buttons ──────────────────────────────────── */
+.toggle-group {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+.toggle-group label {
+  flex: 1;
+  text-align: center;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-group input { display: none; }
+
+.toggle-group input:checked + label {
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0,229,255,0.2);
+}
+
+/* ── 17. Table ───────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: var(--text-secondary);
+  transition: background 0.15s;
+}
+
+.data-table tr:hover td { background: rgba(0,229,255,0.03); }
+
+.data-table .highlight { color: var(--cyan); font-family: var(--font-mono); font-weight: 600; }
+
+/* ── 18. Map Container ───────────────────────────────────────────── */
+.map-container {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.map-container iframe {
+  width: 100%;
+  border: none;
+  display: block;
+}
+
+.map-overlay-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(4,13,28,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ── 19. Progress / Stat Bars ────────────────────────────────────── */
+.stat-bar-wrapper { margin-bottom: 10px; }
+
+.stat-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 5px;
+}
+
+.stat-bar-name  { color: var(--text-secondary); }
+.stat-bar-value { font-family: var(--font-mono); color: var(--text-primary); font-weight: 600; }
+
+.stat-bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple-bright));
+  box-shadow: 0 0 8px rgba(0,229,255,0.4);
+  transition: width 1.2s var(--ease-out);
+}
+
+/* ── 20. Loading States ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.07) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* Dash loading overlay */
+._dash-loading-callback {
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+}
+
+/* ── 21. Footer ──────────────────────────────────────────────────── */
+.app-footer {
+  background: rgba(4,13,28,0.80);
+  border-top: 1px solid var(--border);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(16px);
+}
+
+.footer-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.footer-tags { display: flex; gap: 8px; }
+
+.footer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+.footer-tag.pandas  { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.footer-tag.plotly  { background: rgba(124,58,237,0.15); color: var(--purple-bright); }
+.footer-tag.folium  { background: rgba(0,255,157,0.12);  color: var(--green); }
+.footer-tag.seaborn { background: rgba(251,191,36,0.12); color: var(--amber); }
+
+/* ── 22. Seaborn / Matplotlib Image ──────────────────────────────── */
+.seaborn-img-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.seaborn-img-wrapper img {
+  max-width: 100%;
+  border-radius: var(--r-md);
+  filter: brightness(0.96) contrast(1.04);
+}
+
+/* ── 23. Tooltip custom ──────────────────────────────────────────── */
+.dash-tooltip {
+  background: rgba(4,13,28,0.95) !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: var(--font-body) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* ── 24. Chip / Tag ───────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.05em;
+}
+
+.chip-cyan   { background: var(--cyan-dim);  color: var(--cyan);  border: 1px solid rgba(0,229,255,0.2); }
+.chip-red    { background: var(--red-dim);   color: var(--red);   border: 1px solid rgba(255,56,96,0.2); }
+.chip-green  { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,157,0.2); }
+.chip-amber  { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+
+/* ── 25. Horizontal Rule ─────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+/* ── 26. Scrollable inner panel ──────────────────────────────────── */
+.scroll-panel {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* ── 27. Alert / Info Box ────────────────────────────────────────── */
+.info-box {
+  background: rgba(0,229,255,0.06);
+  border: 1px solid rgba(0,229,255,0.2);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.info-box b { color: var(--cyan); }
+
+/* ── 28. Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .kpi-grid  { grid-template-columns: repeat(2, 1fr); }
+  .grid-2    { grid-template-columns: 1fr; }
+  .grid-2-1  { grid-template-columns: 1fr; }
+  .grid-1-2  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .sidebar       { display: none; }
+  .content-area  { padding: 20px 16px; }
+  .kpi-grid      { grid-template-columns: 1fr 1fr; }
+  .app-header    { padding: 0 16px; }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .grid-3   { grid-template-columns: 1fr; }
+}
+
+/* ── 29. Plotly Overrides ────────────────────────────────────────── */
+.js-plotly-plot .plotly .modebar { background: transparent !important; }
+.js-plotly-plot .plotly .modebar-btn path { fill: var(--text-muted) !important; }
+.js-plotly-plot .plotly .modebar-btn:hover path { fill: var(--cyan) !important; }
+
+/* ── 30. Utility helpers ─────────────────────────────────────────── */
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.w-full { width: 100%; }
+.text-right { text-align: right; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center  { display: flex; justify-content: center; align-items: center; }
+.text-mono    { font-family: var(--font-mono); }
+.text-sm      { font-size: 0.85rem; }
+.text-xs      { font-size: 0.75rem; }
+.opacity-60   { opacity: 0.6; }
+.gap-12       { gap: 12px; }
+.gap-8        { gap: 8px; }
+.d-flex       { display: flex; }
+.flex-wrap    { flex-wrap: wrap; }
+
+/* ══════════════════════════════════════════════════════════════════
+   31. DATE RANGE PICKER — full dark-theme override (react-dates)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Outer input wrapper */
+.DateRangePickerInput {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  transition: border-color 0.2s !important;
+  width: 100% !important;
+}
+.DateRangePickerInput:focus-within {
+  border-color: var(--border-bright) !important;
+  box-shadow: 0 0 0 2px rgba(0,229,255,0.10) !important;
+}
+
+/* Individual text inputs */
+.DateInput { background: transparent !important; width: 100px !important; }
+.DateInput_input {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  border-bottom: none !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  padding: 5px 4px !important;
+  letter-spacing: 0.04em !important;
+  caret-color: var(--cyan) !important;
+}
+.DateInput_input::placeholder { color: var(--text-muted) !important; }
+.DateInput_input__focused {
+  border-bottom: 1px solid var(--cyan) !important;
+  color: var(--cyan) !important;
+}
+
+/* Arrow between dates */
+.DateRangePickerInput_arrow { color: var(--text-muted) !important; }
+.DateRangePickerInput_arrow_svg { fill: var(--text-muted) !important; width: 14px !important; }
+
+/* Clear button */
+.DateRangePickerInput_clearDates {
+  background: transparent !important;
+  padding: 4px !important;
+}
+.DateRangePickerInput_clearDates_svg { fill: var(--text-muted) !important; }
+.DateRangePickerInput_clearDates:hover .DateRangePickerInput_clearDates_svg {
+  fill: var(--cyan) !important;
+}
+
+/* Calendar popup — sits above everything */
+.DateRangePicker_picker {
+  background: #040d1c !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.80), 0 0 0 1px rgba(0,229,255,0.08) !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+}
+
+/* Month header */
+.DayPicker {
+  background: transparent !important;
+  border-radius: var(--r-lg) !important;
+}
+.DayPicker__withBorder {
+  box-shadow: none !important;
+  border-radius: var(--r-lg) !important;
+}
+.CalendarMonthGrid { background: transparent !important; }
+.CalendarMonth      { background: #040d1c !important; padding: 0 12px 16px !important; }
+.CalendarMonth_caption {
+  color: var(--text-primary) !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  padding-top: 20px !important;
+  padding-bottom: 28px !important;
+}
+
+/* Day-of-week header */
+.DayPicker_weekHeader { top: 52px !important; }
+.DayPicker_weekHeader_li small {
+  color: var(--text-muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Individual day cells */
+.CalendarDay__default {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  border-radius: 6px !important;
+  transition: all 0.15s !important;
+}
+.CalendarDay__default:hover {
+  background: var(--cyan-dim) !important;
+  border-color: var(--border-bright) !important;
+  color: var(--cyan) !important;
+}
+
+/* Selected start & end */
+.CalendarDay__selected,
+.CalendarDay__selected:active,
+.CalendarDay__selected:hover {
+  background: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+  color: #020810 !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+}
+
+/* Selected range span */
+.CalendarDay__selected_span,
+.CalendarDay__selected_span:hover {
+  background: rgba(0,229,255,0.15) !important;
+  border-color: transparent !important;
+  color: var(--cyan) !important;
+}
+
+/* Hovered span */
+.CalendarDay__hovered_span,
+.CalendarDay__hovered_span:hover {
+  background: rgba(0,229,255,0.10) !important;
+  border-color: transparent !important;
+  color: var(--cyan) !important;
+}
+
+/* Blocked / outside-range days */
+.CalendarDay__blocked_out_of_range,
+.CalendarDay__blocked_out_of_range:hover {
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  text-decoration: line-through !important;
+  cursor: not-allowed !important;
+}
+
+/* Navigation arrows */
+.DayPickerNavigation_button {
+  background: rgba(0,229,255,0.08) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  transition: all 0.2s !important;
+}
+.DayPickerNavigation_button:hover {
+  background: var(--cyan-dim) !important;
+  border-color: var(--border-bright) !important;
+}
+.DayPickerNavigation_svg__horizontal { fill: var(--cyan) !important; }
+
+/* Month/year dropdown inside calendar */
+.MonthYearSelector select,
+.MonthYearSelect select {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+}
+
+/* Divider between two months */
+.DayPickerNavigation__verticalDefault { background: var(--border) !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   32. SIDEBAR — prevent calendar overflow into main content
+   ══════════════════════════════════════════════════════════════════ */
+.sidebar {
+  position: relative;   /* calendar uses absolute positioning from nearest relative */
+  z-index: 200;         /* above content area */
+  overflow: visible !important; /* let the calendar pop out */
+}
+
+/* Main content sits below sidebar's z-index so calendar overlaps it properly */
+.content-area { z-index: 100; position: relative; }
+
+/* Keep the tab nav above content but below calendar */
+.tab-nav-wrapper { z-index: 150; }
+
+/* ══════════════════════════════════════════════════════════════════
+   33. TAB GLITCH FIX — remove double-border artefacts
+   ══════════════════════════════════════════════════════════════════ */
+.custom-tabs .react-tabs__tab-list,
+.custom-tabs [role="tablist"] {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+}
+
+/* Remove Dash's default white tab-panel background */
+.custom-tabs .tab-content,
+.custom-tabs [role="tabpanel"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Prevent layout-shift ghost line below active tab */
+.custom-tabs .tab--selected::after { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   34. GLASS CARD — prevent backdrop-filter paint flicker
+   ══════════════════════════════════════════════════════════════════ */
+.glass-card {
+  transform: translateZ(0);   /* promote to GPU layer */
+  will-change: transform;
+  isolation: isolate;          /* new stacking context — stops z-index bleed */
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   35. SELECT / DROPDOWN — ensure menu always appears above charts
+   ══════════════════════════════════════════════════════════════════ */
+.Select { position: relative; z-index: 400 !important; }
+.Select.is-open { z-index: 9999 !important; }
+.Select-menu-outer { z-index: 9999 !important; }

@@ -1,0 +1,30 @@
+services:
+  # ── Express API ───────────────────────────────────────────────────
+  - type: web
+    name: covidwatch-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free
+
+  # ── React Frontend ────────────────────────────────────────────────
+  - type: web
+    name: covidwatch-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        # After deploying the API service, paste its URL here, e.g.:
+        # value: https://covidwatch-api.onrender.com/api
+        value: https://covidwatch-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    plan: free
